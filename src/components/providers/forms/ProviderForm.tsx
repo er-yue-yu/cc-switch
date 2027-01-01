@@ -57,6 +57,7 @@ import {
   codexProviderPresets,
   type CodexProviderPreset,
 } from "@/config/codexProviderPresets";
+import { isSlimPresetKept } from "@/config/slimPresets";
 import { agyPresetSettings } from "@/config/agyPresetModels";
 import {
   geminiProviderPresets,
@@ -1087,7 +1088,11 @@ function ProviderFormFull({
           id: `codex-${index}`,
           preset,
         }))
-        .filter((entry) => !(entry.preset as CodexProviderPreset).hidden);
+        .filter(
+          (entry) =>
+            !(entry.preset as CodexProviderPreset).hidden &&
+            isSlimPresetKept("codex", entry.preset.name),
+        );
     } else if (usesGeminiStyleForm(appId)) {
       return geminiProviderPresets
         .map<PresetEntry>((preset, index) => ({
@@ -1126,7 +1131,11 @@ function ProviderFormFull({
         id: `claude-${index}`,
         preset,
       }))
-      .filter((entry) => !(entry.preset as ProviderPreset).hidden);
+      .filter(
+        (entry) =>
+          !(entry.preset as ProviderPreset).hidden &&
+          isSlimPresetKept("claude", entry.preset.name),
+      );
   }, [appId]);
 
   const selectedPresetEntry = useMemo(

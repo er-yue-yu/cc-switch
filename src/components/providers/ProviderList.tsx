@@ -40,6 +40,7 @@ import {
 import { useZcodeLiveProviderIds } from "@/hooks/useZcode";
 import { useStreamCheck } from "@/hooks/useStreamCheck";
 import { ProviderCard } from "@/components/providers/ProviderCard";
+import { NewApiPanel } from "@/components/providers/NewApiPanel";
 import { ProviderEmptyState } from "@/components/providers/ProviderEmptyState";
 import { UnreadableEntriesNotice } from "@/components/common/UnreadableEntriesNotice";
 import {
@@ -771,6 +772,7 @@ export function ProviderList({
   // 卡片列表铺满主区域，和页头同宽
   return (
     <div className="space-y-4">
+      <NewApiPanel appId={appId} providers={providers} />
       {piStateErrorNotice}
       {liveConfigErrorNotice}
       {unreadableNotice}

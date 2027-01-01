@@ -57,3 +57,22 @@
 - 硬关阶段不删数据：老用户库里的 MCP/Skills/其他应用供应商原样保留，只是不可见不读写。
 - 与上游同步：硬关改动集中在 slim.ts + 4 个小文件，rebase 冲突面小；物理删除后冲突面变大，
   同步上游前先评估。
+
+## 第二阶段（已做）：new-api 登录联动 + 预设精简
+
+- `src/lib/newapi/client.ts`：登录/余额/模型倍率/专用令牌纯函数+单测。
+  接口：POST /api/user/login、GET /api/user/self（quota/500000=$）、
+  GET /api/pricing（公开实测：model_ratio/completion_ratio/enable_groups/group_ratio，
+  倍率按用户分组 group_ratio 显示）、GET+POST /api/token/ 建/复用 cc-switch-eyy 令牌。
+- `src/components/providers/NewApiPanel.tsx`：供应商页顶部面板。登录后显示
+  用户名/余额/分组+模型按钮（标注倍率），点模型自动建令牌→写入 EYY 中转
+  供应商（Codex: auth+config.toml，Claude: env）→切换为当前。未登录不影响其他供应商。
+- 会话存系统钥匙串：Rust 命令 newapi_session_save/load/clear（keyring crate），
+  不存密码。登录返回体 access_token 字段名容错；无则回退 cookie 会话（credentials:include）。
+- 预设精简名单 `src/config/slimPresets.ts`：EYY 中转置顶（claude/codex 预设数组首位），
+  其余保留 Official/Kimi/Kimi For Coding/PackyCode/DeepSeek/Zhipu GLM/QwenCloud/
+  MiniMax/SiliconFlow/OpenRouter/火山 Coding Plan；名单外在添加列表隐藏（数据保留）。
+- 未确定：v1.0.0 登录返回体是否带 access_token（无凭据未实测，容错+cookie 回退）；
+  /api/token/:id/key 取完整 key 为容错路径；cargo check 未跑（无 Rust 工具链，
+  keyring 依赖与三命令需 CI/Windows 验证）；CORS：Tauri webview fetch 跨域需真机验证，
+  不行则把请求挪到 Rust reqwest。

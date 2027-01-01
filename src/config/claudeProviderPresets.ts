@@ -76,6 +76,20 @@ export interface ProviderPreset extends PresetFamilyFields {
 
 export const providerPresets: ProviderPreset[] = [
   {
+    // EYY 专用：登录面板自动配置（src/components/providers/NewApiPanel.tsx），手动添加也可
+    name: "EYY 中转",
+    websiteUrl: "https://api.eryueyu.xyz",
+    category: "third_party",
+    settingsConfig: {
+      env: {
+        ANTHROPIC_BASE_URL: "https://api.eryueyu.xyz",
+        ANTHROPIC_AUTH_TOKEN: "",
+        ANTHROPIC_MODEL: "gpt-6.3-astra",
+      },
+    },
+    endpointCandidates: ["https://api.eryueyu.xyz"],
+  },
+  {
     name: "TokenPlus",
     websiteUrl: "https://www.tokenplus.cn/",
     apiKeyUrl: "https://www.tokenplus.cn/workspace",

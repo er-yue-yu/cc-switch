@@ -1516,6 +1516,9 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             commands::get_providers,
+            commands::newapi_session_save,
+            commands::newapi_session_load,
+            commands::newapi_session_clear,
             commands::get_unreadable_providers,
             commands::get_current_provider,
             commands::add_provider,

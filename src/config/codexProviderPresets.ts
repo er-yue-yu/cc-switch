@@ -247,6 +247,15 @@ const miniMaxPlanModels = (): CodexCatalogModel[] =>
 
 export const codexProviderPresets: CodexProviderPreset[] = [
   {
+    // EYY 专用：登录面板自动配置，手动添加也可
+    name: "EYY 中转",
+    websiteUrl: "https://api.eryueyu.xyz",
+    category: "third_party",
+    auth: generateThirdPartyAuth(""),
+    config: generateThirdPartyConfig("EYY 中转", "https://api.eryueyu.xyz/v1", "gpt-6.3-astra"),
+    endpointCandidates: ["https://api.eryueyu.xyz/v1"],
+  },
+  {
     name: "OpenAI Official",
     websiteUrl: "https://chatgpt.com/codex",
     isOfficial: true,
