@@ -38,7 +38,7 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
       - name: Build Windows bundle
-        run: pnpm tauri build --bundles msi nsis
+        run: pnpm tauri build --bundles msi nsis --config '{"bundle":{"createUpdaterArtifacts":false}}'
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
