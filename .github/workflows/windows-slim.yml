@@ -39,6 +39,9 @@ jobs:
         run: pnpm typecheck
       - name: Build Windows bundle
         run: pnpm tauri build --bundles msi nsis --config '{"bundle":{"createUpdaterArtifacts":false}}'
+      - name: Make portable zip
+        shell: pwsh
+        run: Compress-Archive -Path src-tauri/target/release/cc-switch.exe -DestinationPath cc-switch-slim-portable.zip
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -47,4 +50,5 @@ jobs:
             src-tauri/target/release/bundle/msi/*.msi
             src-tauri/target/release/bundle/nsis/*.exe
             src-tauri/target/release/cc-switch.exe
+            cc-switch-slim-portable.zip
           if-no-files-found: error
