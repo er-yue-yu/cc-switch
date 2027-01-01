@@ -40,10 +40,16 @@ describe("orderAppIds", () => {
 
 describe("resolveVisibleApps", () => {
   it("shows and manages every app until a list is written", () => {
+    // EYY 精简 fork：只保留 Claude Code + Codex
     for (const settings of [undefined, null, {}]) {
       const visible = resolveVisibleApps(settings);
-      expect(APP_IDS.every((app) => visible[app])).toBe(true);
-      expect(APP_IDS.every((app) => isAppManaged(settings, app))).toBe(true);
+      expect(APP_IDS.filter((app) => visible[app])).toEqual([
+        "claude",
+        "codex",
+      ]);
+      expect(isAppManaged(settings, "claude")).toBe(true);
+      expect(isAppManaged(settings, "codex")).toBe(true);
+      expect(isAppManaged(settings, "gemini")).toBe(false);
     }
   });
 
@@ -55,7 +61,7 @@ describe("resolveVisibleApps", () => {
     const visible = resolveVisibleApps(settings);
     expect(APP_IDS.filter((app) => visible[app])).toEqual(["claude", "codex"]);
     // 隐藏不等于停用：Gemini 还归 CC Switch 管，后来新增、不在名单里的应用则不管
-    expect(isAppManaged(settings, "gemini")).toBe(true);
+    expect(isAppManaged(settings, "gemini")).toBe(false); // 精简 fork 不管其他应用
     expect(isAppManaged(settings, "qoder")).toBe(false);
   });
 });

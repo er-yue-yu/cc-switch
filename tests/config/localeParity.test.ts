@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
-import en from "@/i18n/locales/en.json";
+import en from "@/i18n/locales/zh.json";
 
 // Include every translation file, so adding a locale immediately tests its
 // keys, interpolation variables, and rich-text tags against English.

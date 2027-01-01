@@ -4,7 +4,6 @@ import { useSettingsQuery } from "@/lib/query";
 import {
   canonicalizeLanguage,
   DEFAULT_LANGUAGE,
-  isTraditionalChineseTag,
   normalizeLanguageTag,
   type Language,
 } from "@/i18n/languages";
@@ -17,8 +16,6 @@ export type SettingsFormState = Omit<Settings, "language"> & {
 
 const normalizeLanguage = (lang?: string | null): Language => {
   if (!lang) return DEFAULT_LANGUAGE;
-  const normalized = normalizeLanguageTag(lang);
-  if (isTraditionalChineseTag(normalized)) return "zh-TW";
   return canonicalizeLanguage(lang) ?? DEFAULT_LANGUAGE;
 };
 

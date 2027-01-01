@@ -90,7 +90,7 @@ describe("useAppDisplayOrder during asynchronous probes", () => {
       );
       const client = createTestQueryClient();
       const view = renderHook(
-        () => useAppDisplayOrder({ appOrder: ["claude", app], language: "en" }),
+        () => useAppDisplayOrder({ appOrder: ["claude", app], language: "zh" }),
         {
           wrapper: ({ children }) => (
             <QueryClientProvider client={client}>
@@ -165,7 +165,7 @@ describe("useAppDisplayOrder during asynchronous probes", () => {
       })),
     );
     const client = createTestQueryClient();
-    const view = renderHook(() => useAppDisplayOrder({ language: "en" }), {
+    const view = renderHook(() => useAppDisplayOrder({ language: "zh" }), {
       wrapper: ({ children }) => (
         <QueryClientProvider client={client}>{children}</QueryClientProvider>
       ),

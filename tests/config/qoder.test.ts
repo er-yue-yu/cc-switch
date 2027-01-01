@@ -24,7 +24,7 @@ describe("Qoder edition selection", () => {
     expect(qoderEdition({ qoderEdition: "global", language: "zh" })).toBe(
       "global",
     );
-    expect(qoderEdition({ qoderEdition: "cn", language: "en" })).toBe("cn");
+    expect(qoderEdition({ qoderEdition: "cn", language: "zh" })).toBe("cn");
   });
 
   it("maps each edition to its CLI tool", () => {

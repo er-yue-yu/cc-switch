@@ -12,7 +12,7 @@ import {
   vi,
 } from "vitest";
 import zh from "@/i18n/locales/zh.json";
-import en from "@/i18n/locales/en.json";
+import en from "@/i18n/locales/zh.json";
 import type { QuotaTier, SubscriptionQuota } from "@/types/subscription";
 import { SubscriptionQuotaView } from "@/components/SubscriptionQuotaFooter";
 import UsageFooter from "@/components/UsageFooter";

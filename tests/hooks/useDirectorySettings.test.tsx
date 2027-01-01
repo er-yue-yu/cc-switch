@@ -497,7 +497,7 @@ describe("useDirectorySettings", () => {
             : `/remote/${app}`,
       );
       const initial = createSettings({
-        language: "en",
+        language: "zh",
         qoderEdition: change === "edition" ? "global" : undefined,
       });
       const { result, rerender } = renderHook(

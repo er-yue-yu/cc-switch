@@ -43,7 +43,7 @@ describe("useSaveSettingsMutation", () => {
     const { result, qoderInvalidated, workbuddyInvalidated } = setup({
       language: "zh",
     });
-    await act(() => result.current.mutateAsync({ language: "en" } as Settings));
+    await act(() => result.current.mutateAsync({ language: "zh" } as Settings));
     expect(qoderInvalidated()).toBe(true);
     expect(workbuddyInvalidated()).toBe(true);
   });
@@ -56,7 +56,7 @@ describe("useSaveSettingsMutation", () => {
     await act(() =>
       result.current.mutateAsync({
         qoderEdition: "cn",
-        language: "en",
+        language: "zh",
       } as Settings),
     );
     expect(qoderInvalidated()).toBe(false);
@@ -73,7 +73,7 @@ describe("useSaveSettingsMutation", () => {
     await act(() =>
       same.result.current.mutateAsync({
         workbuddyEdition: "cn",
-        language: "en",
+        language: "zh",
       } as Settings),
     );
     expect(same.workbuddyInvalidated()).toBe(false);

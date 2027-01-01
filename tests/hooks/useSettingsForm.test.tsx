@@ -57,7 +57,7 @@ describe("useSettingsForm Hook", () => {
         enableClaudePluginIntegration: undefined,
         claudeConfigDir: "  /Users/demo  ",
         codexConfigDir: "   ",
-        language: "en",
+        language: "zh",
       },
       isLoading: false,
     });
@@ -78,7 +78,7 @@ describe("useSettingsForm Hook", () => {
         enableClaudePluginIntegration: false,
         claudeConfigDir: "/Users/demo",
         codexConfigDir: undefined,
-        language: "en",
+        language: "zh",
       }),
       "en",
     );
@@ -92,14 +92,14 @@ describe("useSettingsForm Hook", () => {
     expect(result.current.settings).toBeNull();
 
     useSettingsQueryMock.mockReturnValue({
-      data: { showInTray: false, language: "en" },
+      data: { showInTray: false, language: "zh" },
       isLoading: false,
     });
     rerender();
     expect(result.current.isLoading).toBe(false);
     expect(result.current.settings).toMatchObject({
       showInTray: false,
-      language: "en",
+      language: "zh",
     });
   });
 
@@ -200,7 +200,7 @@ describe("useSettingsForm Hook", () => {
     const { result } = renderHook(() => useSettingsForm());
 
     act(() => {
-      result.current.updateSettings({ language: "pt-BR" });
+      result.current.updateSettings({ language: "zh" });
     });
 
     expect(result.current.settings?.language).toBe("pt-BR");
@@ -223,7 +223,7 @@ describe("useSettingsForm Hook", () => {
 
     changeLanguageSpy.mockClear();
     act(() => {
-      result.current.updateSettings({ language: "en" });
+      result.current.updateSettings({ language: "zh" });
     });
 
     expect(result.current.settings?.language).toBe("en");
@@ -238,7 +238,7 @@ describe("useSettingsForm Hook", () => {
         enableClaudePluginIntegration: false,
         claudeConfigDir: "/origin",
         codexConfigDir: null,
-        language: "en",
+        language: "zh",
       },
       isLoading: false,
     });

@@ -12,7 +12,7 @@ import {
   it,
   vi,
 } from "vitest";
-import en from "@/i18n/locales/en.json";
+import en from "@/i18n/locales/zh.json";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { PrivacyFilterConfigPanel } from "@/components/settings/PrivacyFilterConfigPanel";
 import { discardUnsavedChanges, hasUnsavedChanges } from "@/lib/unsavedChanges";

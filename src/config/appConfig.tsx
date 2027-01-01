@@ -2,6 +2,7 @@ import React from "react";
 import type { AppId } from "@/lib/api/types";
 import type { Settings, VisibleApps } from "@/types";
 import { APP_IDS } from "./appSpecs";
+import { isSlimApp } from "./slim";
 import {
   ClaudeIcon,
   CodexIcon,
@@ -28,6 +29,8 @@ export function isAppManaged(
   settings: AppScopeSettings | null | undefined,
   app: AppId,
 ): boolean {
+  // EYY 精简 fork：只保留 Claude Code + Codex（见 slim.ts / SLIM-PLAN.md）
+  if (!isSlimApp(app)) return false;
   return settings?.managedApps?.includes(app) ?? true;
 }
 

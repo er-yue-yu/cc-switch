@@ -111,6 +111,19 @@ impl Feature {
         if let Some(disabled) = TEST_DISABLED_FEATURES.with(|cell| cell.borrow().clone()) {
             return !disabled.contains(&self);
         }
+        // EYY 精简 fork：MCP / Skills / 提示词 / 会话 / 路由 / 聚合硬关，
+        // 与前端 src/config/slim.ts 的 SLIM_DISABLED_FEATURES 同步（见 SLIM-PLAN.md）
+        if matches!(
+            self,
+            Feature::Mcp
+                | Feature::Skills
+                | Feature::Prompts
+                | Feature::Sessions
+                | Feature::Routing
+                | Feature::Stack
+        ) {
+            return false;
+        }
         !crate::settings::feature_disabled(self)
     }
 
@@ -194,7 +207,10 @@ pub fn app_enabled(app: &AppType) -> bool {
     if let Some(enabled) = TEST_ENABLED.with(|cell| cell.borrow().clone()) {
         return enabled.contains(app);
     }
-    !initial_setup_pending() && crate::settings::manages_app(app)
+    // EYY 精简 fork：只保留 Claude Code + Codex（见 SLIM-PLAN.md）
+    matches!(app, AppType::Claude | AppType::Codex)
+        && !initial_setup_pending()
+        && crate::settings::manages_app(app)
 }
 
 /// 启用的应用，按默认顺序。名单只读一次，遍历途中名单变了也是同一份快照。
@@ -214,9 +230,11 @@ pub fn enabled_apps() -> impl Iterator<Item = AppType> {
     // 不看启用：这里就是按名单过滤的地方
     AppType::all()
         .filter(|app| {
-            managed
-                .as_ref()
-                .is_none_or(|apps| apps.iter().any(|id| id == app.as_str()))
+            // EYY 精简 fork：只保留 Claude Code + Codex
+            matches!(app, AppType::Claude | AppType::Codex)
+                && managed
+                    .as_ref()
+                    .is_none_or(|apps| apps.iter().any(|id| id == app.as_str()))
         })
         .collect::<Vec<_>>()
         .into_iter()

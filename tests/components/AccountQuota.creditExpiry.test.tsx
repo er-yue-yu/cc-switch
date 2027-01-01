@@ -11,7 +11,7 @@ import {
   it,
   vi,
 } from "vitest";
-import en from "@/i18n/locales/en.json";
+import en from "@/i18n/locales/zh.json";
 import type {
   CodebuddyQuota,
   WorkBuddyCreditExpiry,

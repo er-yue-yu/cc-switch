@@ -13,7 +13,7 @@ export const isDesktopInstallApp = (
 export type InstallPlatform = "macos" | "linux" | "windows";
 
 type InstallChannelLabelKey =
-  keyof typeof import("@/i18n/locales/en.json").appsPage.installChannelLabels;
+  keyof typeof import("@/i18n/locales/zh.json").appsPage.installChannelLabels;
 
 type GuideOptions = {
   labelKey?: InstallChannelLabelKey;

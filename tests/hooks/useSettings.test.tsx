@@ -274,7 +274,7 @@ describe("useSettings hook", () => {
       geminiConfigDir: "/server/gemini",
       opencodeConfigDir: "/server/opencode",
       openclawConfigDir: "/server/openclaw",
-      language: "en",
+      language: "zh",
     };
     useSettingsQueryMock.mockReturnValue({
       data: serverSettings,
@@ -287,7 +287,7 @@ describe("useSettings hook", () => {
         claudeConfigDir: "  /custom/claude  ",
         codexConfigDir: "   ",
         openclawConfigDir: "  /custom/openclaw  ",
-        language: "en",
+        language: "zh",
         enableClaudePluginIntegration: true, // 状态从 false 变为 true
       },
       initialLanguage: "en",

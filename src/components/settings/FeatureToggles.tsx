@@ -17,6 +17,7 @@ import {
   isModeFeature,
   type FeatureId,
 } from "@/config/features";
+import { isSlimDisabledFeature } from "@/config/slim";
 import {
   SettingsBlock,
   SettingsCard,
@@ -113,7 +114,8 @@ export function FeatureToggles() {
       }}
     >
       <SettingsCard>
-        {FEATURE_IDS.map((feature) => (
+        {FEATURE_IDS.filter((feature) => !isSlimDisabledFeature(feature)).map(
+          (feature) => (
           <SettingsSwitchRow
             key={feature}
             label={labelOf(feature)}
@@ -126,7 +128,8 @@ export function FeatureToggles() {
             }
             onCheckedChange={(value) => void toggle(feature, value)}
           />
-        ))}
+          ),
+        )}
       </SettingsCard>
     </SettingsBlock>
   );

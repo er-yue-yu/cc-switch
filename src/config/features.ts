@@ -1,4 +1,5 @@
 import type { Settings } from "@/types";
+import { isSlimDisabledFeature } from "./slim";
 import type { SettingsSection, View } from "@/lib/navigation";
 
 /**
@@ -59,6 +60,8 @@ export function isFeatureSwitchedOn(
   settings: FeatureSettings | null | undefined,
   feature: FeatureId,
 ): boolean {
+  // EYY 精简 fork：名单内的功能硬关，不看用户设置（见 slim.ts / SLIM-PLAN.md）
+  if (isSlimDisabledFeature(feature)) return false;
   return !(settings?.disabledFeatures?.includes(feature) ?? false);
 }
 

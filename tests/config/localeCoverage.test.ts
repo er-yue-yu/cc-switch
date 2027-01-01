@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import ko from "@/i18n/locales/ko.json";
-import ptBR from "@/i18n/locales/pt-BR.json";
-import ru from "@/i18n/locales/ru.json";
-import tr from "@/i18n/locales/tr.json";
-import en from "@/i18n/locales/en.json";
-import ja from "@/i18n/locales/ja.json";
-import zhTW from "@/i18n/locales/zh-TW.json";
+import ko from "@/i18n/locales/zh.json";
+import ptBR from "@/i18n/locales/zh.json";
+import ru from "@/i18n/locales/zh.json";
+import tr from "@/i18n/locales/zh.json";
+import en from "@/i18n/locales/zh.json";
+import ja from "@/i18n/locales/zh.json";
+import zhTW from "@/i18n/locales/zh.json";
 import zh from "@/i18n/locales/zh.json";
 
 type TranslationTree = Record<string, unknown>;

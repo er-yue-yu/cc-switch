@@ -174,39 +174,9 @@ pub struct TrayTexts {
 /// 繁中系统（zh-TW/HK/MO/Hant）→ `zh-TW`，其余 zh → `zh`，
 /// 日文 → `ja`，韩文 → `ko`，土耳其文 → `tr`，俄文 → `ru`，德文 → `de`，葡萄牙文 → `pt-BR`，英文 → `en`，其他语言回退到 `en`，
 /// 区域为空时回退到 `zh`（与前端默认一致）。
-fn map_locale_to_tray_language(locale: &str) -> &'static str {
-    let locale = locale.to_lowercase();
-    if locale == "zh" {
-        "zh"
-    } else if locale == "zh-tw"
-        || locale.starts_with("zh-tw-")
-        || locale == "zh-hk"
-        || locale.starts_with("zh-hk-")
-        || locale == "zh-mo"
-        || locale.starts_with("zh-mo-")
-        || locale == "zh-hant"
-        || locale.starts_with("zh-hant-")
-    {
-        "zh-TW"
-    } else if locale == "zh" || locale.starts_with("zh-") {
-        "zh"
-    } else if locale == "ja" || locale.starts_with("ja-") {
-        "ja"
-    } else if locale == "ko" || locale.starts_with("ko-") {
-        "ko"
-    } else if locale == "tr" || locale.starts_with("tr-") {
-        "tr"
-    } else if locale == "ru" || locale.starts_with("ru-") {
-        "ru"
-    } else if locale == "de" || locale.starts_with("de-") {
-        "de"
-    } else if locale == "pt" || locale.starts_with("pt-") {
-        "pt-BR"
-    } else if locale.is_empty() {
-        "zh"
-    } else {
-        "en"
-    }
+fn map_locale_to_tray_language(_locale: &str) -> &'static str {
+    // EYY 精简 fork：界面只有中文
+    "zh"
 }
 
 /// 读取系统区域并映射为托盘语言码；取不到区域时回退到 `zh`。

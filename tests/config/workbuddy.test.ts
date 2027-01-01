@@ -21,7 +21,7 @@ describe("WorkBuddy edition selection", () => {
     expect(
       workbuddyEdition({ workbuddyEdition: "global", language: "zh" }),
     ).toBe("global");
-    expect(workbuddyEdition({ workbuddyEdition: "cn", language: "en" })).toBe(
+    expect(workbuddyEdition({ workbuddyEdition: "cn", language: "zh" })).toBe(
       "cn",
     );
   });

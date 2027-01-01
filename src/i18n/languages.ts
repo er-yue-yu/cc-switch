@@ -6,22 +6,6 @@
  */
 export const LANGUAGES = [
   { id: "zh", labelKey: "settings.languageOptionChinese", locale: "zh-CN" },
-  {
-    id: "zh-TW",
-    labelKey: "settings.languageOptionTraditionalChinese",
-    locale: "zh-TW",
-  },
-  { id: "en", labelKey: "settings.languageOptionEnglish", locale: "en-US" },
-  { id: "de", labelKey: "settings.languageOptionGerman", locale: "de-DE" },
-  { id: "ja", labelKey: "settings.languageOptionJapanese", locale: "ja-JP" },
-  { id: "ko", labelKey: "settings.languageOptionKorean", locale: "ko-KR" },
-  { id: "ru", labelKey: "settings.languageOptionRussian", locale: "ru-RU" },
-  { id: "tr", labelKey: "settings.languageOptionTurkish", locale: "tr-TR" },
-  {
-    id: "pt-BR",
-    labelKey: "settings.languageOptionPortuguese",
-    locale: "pt-BR",
-  },
 ] as const;
 
 export type Language = (typeof LANGUAGES)[number]["id"];
@@ -61,15 +45,9 @@ export function isTraditionalChineseTag(tag: string): boolean {
  * 按主标签认，认得出但界面没有的语言（法、西等）用英文：英文大多数人能读，
  * 简中几乎不能。区域为空时用默认的 zh。
  */
-export function languageFromLocale(locale: string): Language {
-  const tag = locale.toLowerCase();
-  if (!tag) return DEFAULT_LANGUAGE;
-  if (isTraditionalChineseTag(tag)) return "zh-TW";
-  const primary = tag.split("-")[0];
-  const match = LANGUAGES.find(
-    (language) => language.id.toLowerCase().split("-")[0] === primary,
-  );
-  return match ? match.id : "en";
+export function languageFromLocale(_locale: string): Language {
+  // EYY 精简 fork：界面只有中文
+  return DEFAULT_LANGUAGE;
 }
 
 /**

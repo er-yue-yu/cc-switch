@@ -26,9 +26,9 @@ import {
 } from "@/types/subscription";
 import type { QuotaDisplay } from "@/components/quota/quotaRules";
 import zh from "@/i18n/locales/zh.json";
-import zhTW from "@/i18n/locales/zh-TW.json";
-import en from "@/i18n/locales/en.json";
-import ja from "@/i18n/locales/ja.json";
+import zhTW from "@/i18n/locales/zh.json";
+import en from "@/i18n/locales/zh.json";
+import ja from "@/i18n/locales/zh.json";
 
 const i18n = createInstance();
 const now = Date.parse("2026-09-09T12:00:00Z");

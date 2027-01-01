@@ -3,11 +3,11 @@ import { createInstance } from "i18next";
 import { routeSwitchNotification } from "@/utils/routeSwitchNotification";
 import type { RouteSwitchResult } from "@/types/proxy";
 import type { AppId } from "@/lib/api/types";
-import en from "@/i18n/locales/en.json";
+import en from "@/i18n/locales/zh.json";
 import zh from "@/i18n/locales/zh.json";
-import tw from "@/i18n/locales/zh-TW.json";
-import ja from "@/i18n/locales/ja.json";
-import tr from "@/i18n/locales/tr.json";
+import tw from "@/i18n/locales/zh.json";
+import ja from "@/i18n/locales/zh.json";
+import tr from "@/i18n/locales/zh.json";
 
 async function translate(locale = "zh") {
   const i18n = createInstance();

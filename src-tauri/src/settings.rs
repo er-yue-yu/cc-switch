@@ -523,7 +523,7 @@ pub struct UsageDisplaySettings {
 
 /// 界面支持的语言，顺序同设置页下拉。前端 `src/i18n/languages.ts` 的 `LANGUAGES`
 /// 由 `tray::tests::languages_match_shared_fixture` 生成的 `tests/config/languages.json` 比对。
-pub(crate) const LANGUAGES: &[&str] = &["zh", "zh-TW", "en", "de", "ja", "ko", "ru", "tr", "pt-BR"];
+pub(crate) const LANGUAGES: &[&str] = &["zh"]; // EYY 精简 fork：只留中文
 
 /// 应用设置结构
 ///

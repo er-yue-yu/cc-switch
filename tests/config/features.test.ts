@@ -12,14 +12,19 @@ import {
 
 describe("feature switches", () => {
   it("treats every feature as on until a list says otherwise", () => {
+    // EYY 精简 fork：mcp/skills/prompts/sessions/routing/stack 硬关
+    const slimOff = ["mcp", "skills", "prompts", "sessions", "routing", "stack"];
     for (const settings of [undefined, null, {}, { disabledFeatures: [] }]) {
       for (const feature of FEATURE_IDS) {
-        expect(isFeatureEnabled(settings, feature)).toBe(true);
+        expect(isFeatureEnabled(settings, feature)).toBe(
+          !slimOff.includes(feature),
+        );
       }
     }
     const settings = { disabledFeatures: ["mcp", "usage"] };
     expect(isFeatureEnabled(settings, "mcp")).toBe(false);
-    expect(isFeatureEnabled(settings, "skills")).toBe(true);
+    expect(isFeatureEnabled(settings, "skills")).toBe(false);
+    expect(isFeatureEnabled(settings, "usage")).toBe(false);
   });
 
   it("keeps the list in a fixed order and drops it once empty", () => {
@@ -61,7 +66,7 @@ describe("feature switches", () => {
     }
     expect(isViewListed(allOff, "skillsDiscovery")).toBe(false);
     expect(isViewAvailable(allOff, "skillsDiscovery")).toBe(false);
-    expect(isViewAvailable({ disabledFeatures: ["mcp"] }, "skills")).toBe(true);
+    expect(isViewAvailable({ disabledFeatures: ["mcp"] }, "skills")).toBe(false); // 精简硬关
   });
 
   it("only hides the entry of the auth center, so links to it keep working", () => {
@@ -73,13 +78,13 @@ describe("feature switches", () => {
   it("keeps aggregation off while routing is off, without losing its own switch", () => {
     const routingOff = { disabledFeatures: ["routing"] };
     expect(isFeatureEnabled(routingOff, "stack")).toBe(false);
-    expect(isFeatureSwitchedOn(routingOff, "stack")).toBe(true);
+    expect(isFeatureSwitchedOn(routingOff, "stack")).toBe(false); // 精简硬关
     expect(isSettingsSectionListed(routingOff, "routing")).toBe(false);
     expect(isSettingsSectionListed(routingOff, "network")).toBe(true);
 
     const stackOff = { disabledFeatures: ["stack"] };
-    expect(isFeatureEnabled(stackOff, "routing")).toBe(true);
+    expect(isFeatureEnabled(stackOff, "routing")).toBe(false); // 精简硬关
     expect(isFeatureEnabled(stackOff, "stack")).toBe(false);
-    expect(isSettingsSectionListed(stackOff, "routing")).toBe(true);
+    expect(isSettingsSectionListed(stackOff, "routing")).toBe(false); // 精简硬关
   });
 });

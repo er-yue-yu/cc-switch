@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { createInstance } from "i18next";
 import { I18nextProvider } from "react-i18next";
 import zh from "@/i18n/locales/zh.json";
-import en from "@/i18n/locales/en.json";
+import en from "@/i18n/locales/zh.json";
 import { expect, it, vi } from "vitest";
 import { getInstallChannels } from "@/components/apps/installCommands";
 import { LANGUAGES } from "@/i18n/languages";
